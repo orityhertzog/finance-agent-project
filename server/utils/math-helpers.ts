@@ -1,3 +1,6 @@
+import { Computations } from "../agent/types";
+
+
 export const sum = (numbers: number[]): number => {
   return numbers.reduce((acc, num) => acc + num, 0);
 };
@@ -37,3 +40,15 @@ export const min = (numbers: number[]): number => {
 export const max = (numbers: number[]): number => {
   return Math.max(...numbers);
 };
+
+export const roundToDecimal = (number: number, decimals: number): number => {
+  const shift: number = Math.pow(10, decimals);
+  return Math.round(number * shift) / shift;
+}
+
+const COMPUTE_METHODS = { median, mean, sum, min, max };
+const DECIMAL_PLACES = 2;
+export const computeAmounts = (computeBy :Computations, filteredAmount :number[]) :number | null => {
+    if(filteredAmount.length === 0) return null;
+    return roundToDecimal(COMPUTE_METHODS[computeBy](filteredAmount), DECIMAL_PLACES);
+}
