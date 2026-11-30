@@ -3,7 +3,7 @@
 - Run `npm i` in both root and `/server` directories
 - Create a `.env` file in `/server` with your Gemini API key: `GOOGLE_GENERATIVE_AI_API_KEY=your_key_here`
   - Get a free API key from: https://aistudio.google.com/app/apikey
-  - add to `.env` GEMINI_MODEL=<selected model>
+  - add to `.env` GEMINI_MODEL=your_selected_model
 - Run `npm run dev` from root - runs frontend and backend concurrently with HMR
 - Open [http://localhost:5173/](http://localhost:5173/)
 
